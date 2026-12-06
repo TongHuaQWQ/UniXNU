@@ -73,3 +73,9 @@ arch:../../../patches/xnu-12377/darwin26-shared-region.patch
 ../xnu-12377/macos-4k-zone-va-budget.patch
 ../xnu-12377/cshash-signed-text-revalidation.patch
 ../xnu-12377/cshash-compressed-text-revalidation.patch
+../xnu-12377/host-vm-stats-count-ratelimit.patch
+../xnu-12377/xnuconfig-macos-pageout-balance.patch
+../xnu-12377/switch-dyld-shared-region-lazy-cow.patch
+../xnu-12377/switch-memorystatus-clean-warn.patch
+../xnu-12377/xnuconfig-macos-idle-compressor.patch
+zzye-sheng-cpu-idle.patch

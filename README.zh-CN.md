@@ -23,14 +23,15 @@
 
 > **迁移通知：** 请按[迁移指南](https://unixnu.com/zh/porting/migration)更新设备仓库，接入共享 SoC 支持并统一组件名称。
 
-> **本 fork** 是 `TongHuaQWQ/UniXNU` 的 `macos` 分支（基于上游 `feat/macos`），是小米平板 7
-> （`uke`，SM7675）移植 macOS 26.5.2（25F84）的**内核侧**。设备仓库是 `TongHuaQWQ/macOS-ForUke`，
-> 从那里开始读。本分支在 `feat/macos` 之上额外携带：把 fileset 预链接读取的对照内核固定到独立链接
-> （`XNU_KERNEL_CHAINED_FIXUPS=0`）；预链接改为从随仓库发布的对照表
-> （`reference-names.json[.gz]`）读取同名证据，而不是重编一个带符号内核；`/chosen/pram` 取两侧的并集；
-> `UniXNUPkg` 读取本固件发布的 `gUkeMemStatusGuid` 表并在菜单上显示上次 panic；bootstrap 轮次把预期
-> 的链接失败报告出来而不是整轮判失败；`.gitmodules` 里 `drivers/ArmCpu`、`drivers/DarwinBoot`、
-> `kits/XnuPrelink` 指向各自的 fork。用法与上游完全一致：`./unixnu <命令> -D <设备仓库>`。
+> **本 fork** 是 `TongHuaQWQ/UniXNU` 的 `macos` 分支，是 **小米平板 7 / POCO Pad X1 (`uke`, SM7675 / Adreno 732, 8 GiB RAM)** 移植 **macOS 27.3 (`26C5035r`)** 的**内核/构建驱动侧**，配合设备仓库 [`TongHuaQWQ/macOS-ForUke`](https://github.com/TongHuaQWQ/macOS-ForUke) 与引导器 fork [`TongHuaQWQ/DarwinBoot`](https://github.com/TongHuaQWQ/DarwinBoot)（`r16-uke`）使用。
+>
+> 本分支在上游之上额外携带：
+> - `profiles/os/macos-27.3-uke` 已同步 **UniXNU R16 Wave 1**（PR #348）全部 13 条补丁：6 条 `arm64e` PIPT/pmap/TG/workloop 优化 + `switch-dyld-shared-region-lazy-cow`、`xnuconfig-macos-idle-compressor`（4K 修复）、`xnuconfig-macos-pageout-balance`、`switch-memorystatus-clean-warn`、`host-vm-stats-count-ratelimit` 与更新版 `window-outside-memory-adoption`（已在 8 GiB `uke` 真机实证 **7.20 GiB / 7.73 GB** 可用内存）；
+> - `zzye-sheng-cpu-idle.patch`（SM7675 CPU/L3 动态调频与空闲集成）；
+> - `macos-disable-ios-cs-enforcement.patch` + 4 条稳定性补丁 + Linux 本地交叉构建支持；
+> - 独立链接 fileset 预链接对照（`XNU_KERNEL_CHAINED_FIXUPS=0`，`stubbed=0`）与 `/chosen/pram` panic 日志支持。
+>
+> 用法与上游完全一致：`./unixnu <命令> -D <设备仓库>`。
 
 ## 1. 这是什么
 

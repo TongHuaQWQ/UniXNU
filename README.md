@@ -21,25 +21,22 @@
 
 > **Migration notice:** Update your device repository for shared SoC support and canonical component names. Follow the [migration guide](https://unixnu.com/porting/migration).
 
-> **This fork** is `TongHuaQWQ/UniXNU`, branch `macos`, on top of upstream `feat/macos`. It is the core
-> side of a macOS 26.5.2 (25F84) port to the Xiaomi Pad 7 (`uke`, SM7675). The device repository is
-> `TongHuaQWQ/macOS-ForUke` and that is the place to start reading; what this branch carries on top of
-> `feat/macos`:
+> **This fork** is `TongHuaQWQ/UniXNU`, branch `macos`. It is the core side of a **macOS 27.3 (`26C5035r`)**
+> port to the **Xiaomi Pad 7 / POCO Pad X1 (`uke`, SM7675 / Adreno 732, 8 GiB RAM)**, paired with device
+> repository [`TongHuaQWQ/macOS-ForUke`](https://github.com/TongHuaQWQ/macOS-ForUke) and bootloader fork
+> [`TongHuaQWQ/DarwinBoot`](https://github.com/TongHuaQWQ/DarwinBoot) (`r16-uke`).
 >
-> - the comparison kernel the fileset prelink reads is pinned to the standalone link
->   (`XNU_KERNEL_CHAINED_FIXUPS=0`); inherited from the defconfig it went down the collection link path,
->   where `-Wl,-undefined,dynamic_lookup` does not apply, and the prelink failed twice with a trimmed
->   export list. With it pinned the pairing names 3470/3826 kext-facing targets with 0 stubs;
-> - the prelink reads its same-build naming evidence from a shipped table
->   (`reference-names.json[.gz]`) instead of a re-built symbol-bearing kernel;
-> - `/chosen/pram` is the union of both halves rather than the last writer's;
-> - `UniXNUPkg` reads the `gUkeMemStatusGuid` table this firmware publishes and shows the last panic on
->   the menu;
-> - the bootstrap pass reports the link failure it is expected to hit instead of failing the round;
-> - submodule and catalog pins kept consistent with the merged tree (`drivers/ArmCpu`,
->   `drivers/DarwinBoot`, `kits/XnuPrelink` point at their forks in `.gitmodules`).
+> What this branch carries on top of upstream:
 >
-> Use it exactly as upstream: `./unixnu <command> -D <device-repository>`.
+> - `profiles/os/macos-27.3-uke` synced with **UniXNU R16 Wave 1** (PR #348): all 6 `arm64e` PIPT/pmap/TG/workloop
+>   patches + `switch-dyld-shared-region-lazy-cow`, `xnuconfig-macos-idle-compressor` (4K fix),
+>   `xnuconfig-macos-pageout-balance`, `switch-memorystatus-clean-warn`, `host-vm-stats-count-ratelimit`,
+>   and updated `window-outside-memory-adoption` (hardware-verified at **7.20 GiB / 7.73 GB** usable RAM on 8 GiB `uke`);
+> - `zzye-sheng-cpu-idle.patch` for SM7675 CPU/L3 DVFS + idle integration;
+> - `macos-disable-ios-cs-enforcement.patch` + upstream stability patches + Linux cross-build support;
+> - standalone fileset reference pairing (`XNU_KERNEL_CHAINED_FIXUPS=0`, 0 stubs) and `/chosen/pram` panic log support.
+>
+> Use it as upstream: `./unixnu <command> -D <device-repository>`.
 
 ## 1. What this is
 
